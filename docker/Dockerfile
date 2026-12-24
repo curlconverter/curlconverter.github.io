@@ -1,4 +1,4 @@
-FROM node:21.6.1 AS build
+FROM node:26 AS build
 
 # Create a directory for the build and populate it with repo
 COPY ./ /opt/curl-build/
@@ -18,22 +18,9 @@ RUN echo "## Update and install packages" && \
         python3-pip && \
     echo "## Done"
 
-# Install EMSDK
-RUN echo "## Build and install EMSDK" && \
-    git clone https://github.com/emscripten-core/emsdk.git && \
-    cd emsdk && \
-    bash emsdk install latest && \
-    bash emsdk activate latest && \
-    echo "## Done"
-
 # Build curlconverter.github.io distribution
-RUN echo "## Build curlconverter.gitub.io" && \
-    cd /opt/emsdk && \
-    . /opt/emsdk/emsdk_env.sh && \
-    cd /opt/curl-build && \
-    npm install && \
-    npm run build && \
-    echo "## Done"
+WORKDIR /opt/curl-build
+RUN npm install && npm run build
 
 
 # Create a new image from the build containing just the web content
