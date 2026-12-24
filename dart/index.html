@@ -1,339 +1,311 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <meta name="description" content="Utility for converting cURL commands to code">
-    <meta name="author" content="Nick Carneiro">
-
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="curlconverter">
-    <meta name="format-detection" content="telephone=no">
-
-    <meta name="mobile-web-app-capable" content="yes">
-
-    <link rel="preload" href="/tree-sitter.wasm" type="application/wasm" as="fetch" crossorigin>
-    <link rel="preload" href="/tree-sitter-bash.wasm" type="application/wasm" as="fetch" crossorigin>
-
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-
-    <link href="/main.css" rel="stylesheet">
-
-    <title>Convert curl commands to Dart</title>
-  </head>
-  <body>
+<!doctype html><html lang=en><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1"><meta name=description content="Utility for converting cURL commands to code"><meta name=author content="Nick Carneiro"><meta name=apple-mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-title content=curlconverter><meta name=format-detection content="telephone=no"><meta name=mobile-web-app-capable content=yes><link rel=preload href=/web-tree-sitter.wasm type=application/wasm as=fetch crossorigin><link rel=preload href=/tree-sitter-bash.wasm type=application/wasm as=fetch crossorigin><link rel=icon href=/favicon.ico type=image/x-icon><link rel=apple-touch-icon href=/apple-touch-icon.png><link rel=manifest href=/site.webmanifest><link href=/main.css rel=stylesheet><title>Convert curl commands to Dart</title></head><body>
 
   <div class="container-md py-2">
-    <div class="row">
+    <div class=row>
       <div class="col-8 col-sm-10 col-md-11">
-        <h3 class="text-muted d-none d-md-block">Convert <a href="https://curl.se/docs/manual.html">curl</a> commands to Python, JavaScript and more</h3>
-        <h3 class="text-muted d-block d-md-none">Convert <a href="https://curl.se/docs/manual.html">curl</a> to Python, JavaScript and more</h3>
+        <h3 class="text-muted d-none d-md-block">Convert <a href=https://curl.se/docs/manual.html>curl</a> commands to Python, JavaScript and more</h3>
+        <h3 class="text-muted d-block d-md-none">Convert <a href=https://curl.se/docs/manual.html>curl</a> to Python, JavaScript and more</h3>
       </div>
     </div>
   </div>
-  <a class="github-fork-ribbon right-top" href="https://github.com/curlconverter/curlconverter" data-ribbon="Fork me on GitHub" title="Fork me on GitHub">Fork me on GitHub</a>
+  <a class="github-fork-ribbon right-top" href=https://github.com/curlconverter/curlconverter data-ribbon="Fork me on GitHub" title="Fork me on GitHub">Fork me on GitHub</a>
 
   <div class="container-xl pb-4">
     <div class="row pb-3">
       <div class="col-12 col-sm-4 order-1">
-        <h2 class="mb-sm-0">curl command</h2>
+        <h2 class=mb-sm-0>curl command</h2>
       </div>
       <div class="col-12 col-md-7 col-xl-8 order-3 order-md-2 pt-md-3 text-end">
         <small class="examples align-top">
           Examples:
-          <a id="get-example" href="#">GET</a>
+          <a id=get-example href=#>GET</a>
           -
-          <a id="post-example" href="#">POST</a>
+          <a id=post-example href=#>POST</a>
           -
-          <a id="json-example" href="#">JSON</a>
+          <a id=json-example href=#>JSON</a>
           <span class="d-none d-sm-inline">
             -
-            <a id="basic-auth-example" href="#">Basic Auth</a>
+            <a id=basic-auth-example href=#>Basic Auth</a>
           </span>
           -
-          <a id="files-example" href="#">Files</a>
+          <a id=files-example href=#>Files</a>
           -
-          <a id="form-example" href="#">Form</a>
+          <a id=form-example href=#>Form</a>
         </small>
       </div>
       <div class="col-12 order-2 order-md-3 pb-md-3">
-        <textarea id="curl-code" class="form-control" placeholder="curl example.com" rows=6 spellcheck="false" autocorrect="off" autocapitalize="none" disabled></textarea>
+        <textarea id=curl-code class=form-control placeholder="curl example.com" rows=6 spellcheck=false autocorrect=off autocapitalize=none disabled></textarea>
       </div>
     </div>
 
-    <div class="row pb-1 pb-lg-0" role="navigation">
+    <div class="row pb-1 pb-lg-0" role=navigation>
       <div class="col-sm-auto d-none d-sm-block d-xl-none py-1">
         <h2>Language:</h2>
       </div>
       <div class="col col-sm-auto d-xl-none px-sm-0">
-        <select class="form-select form-select-lg" id="language-select">
-          <option value="ansible">Ansible</option>
-          <option value="c">C</option>
-          <option value="csharp">C#</option>
-          <option value="clojure">Clojure</option>
-          <option value="coldfusion">ColdFusion</option>
-          <option value="dart" selected>Dart</option>
-          <option value="elixir">Elixir</option>
-          <option value="go">Go</option>
-          <option value="har">HAR</option>
-          <option value="http">HTTP</option>
-          <option value="httpie">HTTPie</option>
-          <option value="java">Java + HttpClient</option>
-          <option value="java-httpurlconnection">Java + HttpURLConnection</option>
-          <option value="java-jsoup">Java + jsoup</option>
-          <option value="java-okhttp">Java + OkHttp</option>
-          <option value="javascript">JavaScript + fetch</option>
-          <option value="javascript-jquery">JavaScript + jQuery</option>
-          <option value="javascript-xhr">JavaScript + XHR</option>
-          <option value="json">JSON</option>
-          <option value="julia">Julia</option>
-          <option value="kotlin">Kotlin</option>
-          <option value="lua">Lua</option>
-          <option value="matlab">MATLAB</option>
-          <option value="node-axios">Node.js + Axios</option>
-          <option value="node-got">Node.js + Got</option>
-          <option value="node-ky">Node.js + Ky</option>
-          <option value="node-fetch">Node.js + node-fetch</option>
-          <option value="node-request">Node.js + request</option>
-          <option value="node-superagent">Node.js + SuperAgent</option>
-          <option value="node-http">Node + http</option>
-          <option value="objectivec">Objective-C</option>
-          <option value="ocaml">OCaml</option>
-          <option value="perl">Perl</option>
-          <option value="php">PHP + cURL</option>
-          <option value="php-guzzle">PHP + Guzzle</option>
-          <option value="powershell-restmethod">PowerShell + Invoke-RestMethod</option>
-          <option value="powershell-webrequest">PowerShell + Invoke-WebRequest</option>
-          <option value="python">Python + Requests</option>
-          <option value="python-httpclient">Python + http.client</option>
-          <option value="r">R + httr</option>
-          <option value="r-httr2">R + httr2</option>
-          <option value="ruby">Ruby + Net::HTTP</option>
-          <option value="ruby-httparty">Ruby + HTTParty</option>
-          <option value="rust">Rust</option>
-          <option value="swift">Swift</option>
-          <option value="wget">Wget</option>
+        <select class="form-select form-select-lg" id=language-select>
+          <option value=ansible>Ansible</option>
+          <option value=c>C</option>
+          <option value=csharp>C#</option>
+          <option value=clojure>Clojure</option>
+          <option value=coldfusion>ColdFusion</option>
+          <option value=dart selected>Dart</option>
+          <option value=elixir>Elixir</option>
+          <option value=go>Go</option>
+          <option value=har>HAR</option>
+          <option value=http>HTTP</option>
+          <option value=httpie>HTTPie</option>
+          <option value=java>Java + HttpClient</option>
+          <option value=java-httpurlconnection>Java + HttpURLConnection</option>
+          <option value=java-jsoup>Java + jsoup</option>
+          <option value=java-okhttp>Java + OkHttp</option>
+          <option value=javascript>JavaScript + fetch</option>
+          <option value=javascript-jquery>JavaScript + jQuery</option>
+          <option value=javascript-xhr>JavaScript + XHR</option>
+          <option value=json>JSON</option>
+          <option value=julia>Julia</option>
+          <option value=kotlin>Kotlin</option>
+          <option value=lua>Lua</option>
+          <option value=matlab>MATLAB</option>
+          <option value=node-axios>Node.js + Axios</option>
+          <option value=node-got>Node.js + Got</option>
+          <option value=node-ky>Node.js + Ky</option>
+          <option value=node-fetch>Node.js + node-fetch</option>
+          <option value=node-request>Node.js + request</option>
+          <option value=node-superagent>Node.js + SuperAgent</option>
+          <option value=node-http>Node + http</option>
+          <option value=objectivec>Objective-C</option>
+          <option value=ocaml>OCaml</option>
+          <option value=perl>Perl</option>
+          <option value=php>PHP + cURL</option>
+          <option value=php-guzzle>PHP + Guzzle</option>
+          <option value=powershell-restmethod>PowerShell + Invoke-RestMethod</option>
+          <option value=powershell-webrequest>PowerShell + Invoke-WebRequest</option>
+          <option value=python>Python + Requests</option>
+          <option value=python-httpclient>Python + http.client</option>
+          <option value=r>R + httr</option>
+          <option value=r-httr2>R + httr2</option>
+          <option value=ruby>Ruby + Net::HTTP</option>
+          <option value=ruby-httparty>Ruby + HTTParty</option>
+          <option value=rust>Rust</option>
+          <option value=swift>Swift</option>
+          <option value=wget>Wget</option>
         </select>
       </div>
 
-      <ul class="nav nav-tabs d-none d-xl-flex px-3" id="language-navbar">
-        <li class="nav-item">
-          <a class="nav-link" href="/ansible/">Ansible</a>
+      <ul class="nav nav-tabs d-none d-xl-flex px-3" id=language-navbar>
+        <li class=nav-item>
+          <a class=nav-link href=/ansible/>Ansible</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/c/">C</a>
+        <li class=nav-item>
+          <a class=nav-link href=/c/>C</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/csharp/">C#</a>
+        <li class=nav-item>
+          <a class=nav-link href=/csharp/>C#</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/coldfusion/" title="ColdFusion Markup Language">ColdFusion</a>
+        <li class=nav-item>
+          <a class=nav-link href=/coldfusion/ title="ColdFusion Markup Language">ColdFusion</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/clojure/">Clojure</a>
+        <li class=nav-item>
+          <a class=nav-link href=/clojure/>Clojure</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link active" href="/dart/">Dart</a>
+        <li class=nav-item>
+          <a class="nav-link active" href=/dart/>Dart</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/elixir/">Elixir</a>
+        <li class=nav-item>
+          <a class=nav-link href=/elixir/>Elixir</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/go/">Go</a>
+        <li class=nav-item>
+          <a class=nav-link href=/go/>Go</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/har/">HAR</a>
+        <li class=nav-item>
+          <a class=nav-link href=/har/>HAR</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/http/">HTTP</a>
+        <li class=nav-item>
+          <a class=nav-link href=/http/>HTTP</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/httpie/">HTTPie</a>
+        <li class=nav-item>
+          <a class=nav-link href=/httpie/>HTTPie</a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Java</a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="/java/">HttpClient</a></li>
-            <li><a class="dropdown-item" href="/java-httpurlconnection/">HttpURLConnection</a></li>
-            <li><a class="dropdown-item" href="/java-jsoup/">jsoup</a></li>
-            <li><a class="dropdown-item" href="/java-okhttp/">OkHttp</a></li>
+          <a class="nav-link dropdown-toggle" data-bs-toggle=dropdown href=# role=button aria-expanded=false>Java</a>
+          <ul class=dropdown-menu>
+            <li><a class=dropdown-item href=/java/>HttpClient</a></li>
+            <li><a class=dropdown-item href=/java-httpurlconnection/>HttpURLConnection</a></li>
+            <li><a class=dropdown-item href=/java-jsoup/>jsoup</a></li>
+            <li><a class=dropdown-item href=/java-okhttp/>OkHttp</a></li>
           </ul>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">JavaScript</a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="/javascript/">fetch</a></li>
-            <li><a class="dropdown-item" href="/javascript-jquery/">jQuery</a></li>
-            <li><a class="dropdown-item" href="/javascript-xhr/">XHR</a></li>
+          <a class="nav-link dropdown-toggle" data-bs-toggle=dropdown href=# role=button aria-expanded=false>JavaScript</a>
+          <ul class=dropdown-menu>
+            <li><a class=dropdown-item href=/javascript/>fetch</a></li>
+            <li><a class=dropdown-item href=/javascript-jquery/>jQuery</a></li>
+            <li><a class=dropdown-item href=/javascript-xhr/>XHR</a></li>
           </ul>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/julia/">Julia</a>
+        <li class=nav-item>
+          <a class=nav-link href=/julia/>Julia</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/json/">JSON</a>
+        <li class=nav-item>
+          <a class=nav-link href=/json/>JSON</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/kotlin/">Kotlin</a>
+        <li class=nav-item>
+          <a class=nav-link href=/kotlin/>Kotlin</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/lua/">Lua</a>
+        <li class=nav-item>
+          <a class=nav-link href=/lua/>Lua</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/matlab/">MATLAB</a>
+        <li class=nav-item>
+          <a class=nav-link href=/matlab/>MATLAB</a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Node.js</a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="/node-axios/">Axios</a></li>
-            <li><a class="dropdown-item" href="/node-got/">Got</a></li>
-            <li><a class="dropdown-item" href="/node-ky/">Ky</a></li>
-            <li><a class="dropdown-item" href="/node-fetch/">node-fetch</a></li>
-            <li><a class="dropdown-item" href="/node-request/">request</a></li>
-            <li><a class="dropdown-item" href="/node-superagent/">SuperAgent</a></li>
-            <li><a class="dropdown-item" href="/node-http/">http</a></li>
+          <a class="nav-link dropdown-toggle" data-bs-toggle=dropdown href=# role=button aria-expanded=false>Node.js</a>
+          <ul class=dropdown-menu>
+            <li><a class=dropdown-item href=/node-axios/>Axios</a></li>
+            <li><a class=dropdown-item href=/node-got/>Got</a></li>
+            <li><a class=dropdown-item href=/node-ky/>Ky</a></li>
+            <li><a class=dropdown-item href=/node-fetch/>node-fetch</a></li>
+            <li><a class=dropdown-item href=/node-request/>request</a></li>
+            <li><a class=dropdown-item href=/node-superagent/>SuperAgent</a></li>
+            <li><a class=dropdown-item href=/node-http/>http</a></li>
           </ul>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/objectivec/">Objective-C</a>
+        <li class=nav-item>
+          <a class=nav-link href=/objectivec/>Objective-C</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/ocaml/">OCaml</a>
+        <li class=nav-item>
+          <a class=nav-link href=/ocaml/>OCaml</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/perl/">Perl</a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">PHP</a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="/php/">cURL</a></li>
-            <li><a class="dropdown-item" href="/php-guzzle/">Guzzle</a></li>
-          </ul>
+        <li class=nav-item>
+          <a class=nav-link href=/perl/>Perl</a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">PowerShell</a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="/powershell-restmethod/">Invoke-RestMethod</a></li>
-            <li><a class="dropdown-item" href="/powershell-webrequest/">Invoke-WebRequest</a></li>
+          <a class="nav-link dropdown-toggle" data-bs-toggle=dropdown href=# role=button aria-expanded=false>PHP</a>
+          <ul class=dropdown-menu>
+            <li><a class=dropdown-item href=/php/>cURL</a></li>
+            <li><a class=dropdown-item href=/php-guzzle/>Guzzle</a></li>
           </ul>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Python</a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="/python/">Requests</a></li>
-            <li><a class="dropdown-item" href="/python-httpclient/">http.client</a></li>
+          <a class="nav-link dropdown-toggle" data-bs-toggle=dropdown href=# role=button aria-expanded=false>PowerShell</a>
+          <ul class=dropdown-menu>
+            <li><a class=dropdown-item href=/powershell-restmethod/>Invoke-RestMethod</a></li>
+            <li><a class=dropdown-item href=/powershell-webrequest/>Invoke-WebRequest</a></li>
           </ul>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">R</a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="/r/">httr</a></li>
-            <li><a class="dropdown-item" href="/r-httr2/">httr2</a></li>
+          <a class="nav-link dropdown-toggle" data-bs-toggle=dropdown href=# role=button aria-expanded=false>Python</a>
+          <ul class=dropdown-menu>
+            <li><a class=dropdown-item href=/python/>Requests</a></li>
+            <li><a class=dropdown-item href=/python-httpclient/>http.client</a></li>
           </ul>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Ruby</a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="/ruby/">Net::HTTP</a></li>
-            <li><a class="dropdown-item" href="/ruby-httparty/">HTTParty</a></li>
+          <a class="nav-link dropdown-toggle" data-bs-toggle=dropdown href=# role=button aria-expanded=false>R</a>
+          <ul class=dropdown-menu>
+            <li><a class=dropdown-item href=/r/>httr</a></li>
+            <li><a class=dropdown-item href=/r-httr2/>httr2</a></li>
           </ul>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/rust/">Rust</a>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" data-bs-toggle=dropdown href=# role=button aria-expanded=false>Ruby</a>
+          <ul class=dropdown-menu>
+            <li><a class=dropdown-item href=/ruby/>Net::HTTP</a></li>
+            <li><a class=dropdown-item href=/ruby-httparty/>HTTParty</a></li>
+          </ul>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/swift/">Swift</a>
+        <li class=nav-item>
+          <a class=nav-link href=/rust/>Rust</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/wget/">Wget</a>
+        <li class=nav-item>
+          <a class=nav-link href=/swift/>Swift</a>
+        </li>
+        <li class=nav-item>
+          <a class=nav-link href=/wget/>Wget</a>
         </li>
       </ul>
     </div>
 
-    <div class="row">
-      <div class="col">
-        <pre><code id="generated-code"><span class="hljs-keyword">import</span> <span class="hljs-string">&#x27;package:http/http.dart&#x27;</span> <span class="hljs-keyword">as</span> http;
+    <div class=row>
+      <div class=col>
+        <pre><code id=generated-code><span class=hljs-keyword>import</span> <span class=hljs-string>'package:http/http.dart'</span> <span class=hljs-keyword>as</span> http;
 
-<span class="hljs-keyword">void</span> main() <span class="hljs-keyword">async</span> {
-  <span class="hljs-keyword">final</span> url = <span class="hljs-built_in">Uri</span>.parse(<span class="hljs-string">&#x27;http://example.com&#x27;</span>);
+<span class=hljs-keyword>void</span> <span class="hljs-title function_">main</span>() <span class=hljs-keyword>async</span> {
+  <span class=hljs-keyword>final</span> url = <span class="hljs-title class_">Uri</span>.<span class="hljs-title function_">parse</span>(<span class=hljs-string>'http://example.com'</span>);
 
-  <span class="hljs-keyword">final</span> res = <span class="hljs-keyword">await</span> http.<span class="hljs-keyword">get</span>(url);
-  <span class="hljs-keyword">final</span> status = res.statusCode;
-  <span class="hljs-keyword">if</span> (status != <span class="hljs-number">200</span>) <span class="hljs-keyword">throw</span> Exception(<span class="hljs-string">&#x27;http.get error: statusCode= <span class="hljs-subst">$status</span>&#x27;</span>);
+  <span class=hljs-keyword>final</span> res = <span class=hljs-keyword>await</span> http.<span class="hljs-title function_">get</span>(url);
+  <span class=hljs-keyword>final</span> status = res.statusCode;
+  <span class=hljs-keyword>if</span> (status != <span class=hljs-number>200</span>) <span class=hljs-keyword>throw</span> <span class="hljs-title class_">Exception</span>(<span class=hljs-string>'http.get error: statusCode= <span class=hljs-subst>$status</span>'</span>);
 
-  <span class="hljs-built_in">print</span>(res.body);
+  <span class="hljs-title function_">print</span>(res.body);
 }
 </code></pre>
       </div>
     </div>
-    <div class="row">
-      <div id="copy-to-clipboard" class="text-end"><a href="#">Copy to clipboard</a></div>
-      <div style="display: none;" id="issue-promo">If your syntax is correct, please open a
-        <a href="https://github.com/curlconverter/curlconverter/issues/new" target="_blank">new issue on GitHub</a>
+    <div class=row>
+      <div id=copy-to-clipboard class=text-end><a href=#>Copy to clipboard</a></div>
+      <div style=display:none id=issue-promo>If your syntax is correct, please open a
+        <a href=https://github.com/curlconverter/curlconverter/issues/new target=_blank>new issue on GitHub</a>
       </div>
     </div>
-    <div class="row">
-      <div id="warnings-container" class="col pt-3" style="display: none;">
-        <pre><code id="warnings" style="display: block;"></code></pre>
+    <div class=row>
+      <div id=warnings-container class="col pt-3" style=display:none>
+        <pre><code id=warnings style=display:block></code></pre>
       </div>
     </div>
 
   </div>
   <div class="container-md pb-4">
     <div class="row border-top py-4">
-      <div class="col-lg-4" id="chrome">
+      <div class=col-lg-4 id=chrome>
         <h3>curl from Google Chrome</h3>
         <ol>
-          <li>Open the <a href="https://developer.chrome.com/docs/devtools/network/">Network</a> tab in the <a href="https://developer.chrome.com/docs/devtools/overview/">DevTools</a></li>
+          <li>Open the <a href=https://developer.chrome.com/docs/devtools/network/>Network</a> tab in the <a href=https://developer.chrome.com/docs/devtools/overview/>DevTools</a></li>
           <li>Right click (or Ctrl-click) a request</li>
-          <li>Click "Copy" &#8594; <span class="not-windows">"Copy as cURL"</span><span class="windows d-none">"Copy as cURL (<b>bash</b>)"</span></li>
+          <li>Click "Copy" → <span class=not-windows>"Copy as cURL"</span><span class="windows d-none">"Copy as cURL (<b>bash</b>)"</span></li>
           <li>Paste it in the <b>curl command</b> box above</li>
         </ol>
         <p>
-          This also works in <a class="to-safari" href="#">Safari</a> and <a class="to-firefox" href="#">Firefox</a>.
+          This also works in <a class=to-safari href=#>Safari</a> and <a class=to-firefox href=#>Firefox</a>.
         </p>
         <p class="d-none d-lg-block pt-3">
           <b>Warning</b>: the copied command may contain cookies or other sensitive data. Be careful if you're sharing the command with other people, sending someone your cookie for a website is like sending them your password.
         </p>
       </div>
-      <div class="col-lg-4 d-none" id="safari">
+      <div class="col-lg-4 d-none" id=safari>
         <h3>curl from Safari</h3>
         <ol>
-          <li>Open the <a href="https://support.apple.com/en-us/guide/safari-developer/dev1f3525e58/mac">Network</a> tab in the <a href="https://support.apple.com/en-us/guide/safari-developer/dev073038698/mac">Developer Tools</a></li>
+          <li>Open the <a href=https://support.apple.com/en-us/guide/safari-developer/dev1f3525e58/mac>Network</a> tab in the <a href=https://support.apple.com/en-us/guide/safari-developer/dev073038698/mac>Developer Tools</a></li>
           <li>Right click (or Ctrl-click or two-finger click) a request</li>
           <li>Click "Copy as cURL" in the dropdown menu</li>
           <li>Paste it in the <b>curl command</b> box above</li>
         </ol>
         <p>
-          This also works in <a class="to-chrome" href="#">Chrome</a> and <a class="to-firefox" href="#">Firefox</a>.
+          This also works in <a class=to-chrome href=#>Chrome</a> and <a class=to-firefox href=#>Firefox</a>.
         </p>
         <p class="d-none d-lg-block pt-3">
           <b>Warning</b>: the copied command may contain cookies or other sensitive data. Be careful if you're sharing the command with other people, sending someone your cookie for a website is like sending them your password.
         </p>
       </div>
-      <div class="col-lg-4 d-none" id="firefox">
+      <div class="col-lg-4 d-none" id=firefox>
         <h3>curl from Firefox</h3>
         <ol>
-          <li>Open the <a href="https://developer.mozilla.org/en-US/docs/Tools/Network_Monitor">Network Monitor</a> tab in the <a href="https://developer.mozilla.org/en-US/docs/Tools">Developer Tools</a></li>
+          <li>Open the <a href=https://developer.mozilla.org/en-US/docs/Tools/Network_Monitor>Network Monitor</a> tab in the <a href=https://developer.mozilla.org/en-US/docs/Tools>Developer Tools</a></li>
           <li>Right click (or Ctrl-click) a request</li>
-          <li>Click "Copy" &#8594; "Copy as cURL"</li>
+          <li>Click "Copy" → "Copy as cURL"</li>
           <li>Paste it in the <b>curl command</b> box above</li>
         </ol>
         <p>
-          This also works in <a class="to-chrome" href="#">Chrome</a> and <a class="to-safari" href="#">Safari</a>.
+          This also works in <a class=to-chrome href=#>Chrome</a> and <a class=to-safari href=#>Safari</a>.
         </p>
         <p class="d-none d-xl-block pt-3">
           <b>Warning</b>: the copied command may contain cookies or other sensitive data. Be careful if you're sharing the command with other people, sending someone your cookie for a website is like sending them your password.
         </p>
       </div>
-      <div class="col-lg-8">
-        <picture id="screenshot">
-          <img width="648" height="354" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="></img>
+      <div class=col-lg-8>
+        <picture id=screenshot>
+          <img width=648 height=354 src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">
         </picture>
       </div>
     </div>
@@ -343,10 +315,10 @@
         <h3>Privacy</h3>
         <p>
           We do <b>not</b> transmit or record the curl commands you enter or what they're converted to.
-          This is a static website (hosted on <a href="https://pages.github.com">GitHub Pages</a>) and the conversion happens <a href="https://github.com/curlconverter/curltorequests/blob/master/index.js">entirely in your browser</a> using JavaScript.
+          This is a static website (hosted on <a href=https://pages.github.com>GitHub Pages</a>) and the conversion happens <a href=https://github.com/curlconverter/curltorequests/blob/master/index.js>entirely in your browser</a> using JavaScript.
         </p>
-        <p class="pt-lg-2">
-          There is also <a href="https://marketplace.visualstudio.com/items?itemName=curlconverter.curlconverter">a VS Code extension</a> and a command line tool you can install from <a href="https://www.npmjs.com/package/curlconverter">npm</a> with
+        <p class=pt-lg-2>
+          There is also <a href="https://marketplace.visualstudio.com/items?itemName=curlconverter.curlconverter">a VS Code extension</a> and a command line tool you can install from <a href=https://www.npmjs.com/package/curlconverter>npm</a> with
         </p>
         <p>
           <code>npm install -g curlconverter</code>
@@ -355,30 +327,31 @@
       <div class="col-sm-6 col-md-4">
         <h3>Similar Tools</h3>
         <ul>
-          <li><a href="https://www.postman.com/">Postman</a>, <a href="https://insomnia.rest/">Insomnia</a> and <a href="https://paw.cloud/">Paw</a></li>
-          <li><a href="https://mholt.github.io/curl-to-go/">curl-to-Go</a>, <a href="https://incarnate.github.io/curl-to-php/">-to-PHP</a>, <a href="https://jhawthorn.github.io/curl-to-ruby/">-to-ruby</a></li>
-          <li><a href="https://ryan.govost.es/http-translator/">http-translator</a> (to Python and JS)</li>
-          <li>curl's <a href="https://everything.curl.dev/libcurl/--libcurl.html">--libcurl</a> (to C)</li>
-          <li><a href="https://github.com/spulec/uncurl">uncurl</a> (to Python)</li>
-          <li><a href="https://github.com/hrbrmstr/curlconverter">hrbrmstr/curlconverter</a> (to R)</li>
-          <li><a href="https://github.com/xuchunyang/curl-to-elisp">curl-to-elisp</a></li>
-          <li><a href="https://mattcg.github.io/har-to-curl/">HAR-to-curl</a></li>
-          <li><a href="https://github.com/ofw/curlify">curlify</a> (Python to curl)</li>
-          <li><a href="https://www.swag.uwaterloo.ca/bash2py/index.html">Bash2Py</a></li>
+          <li><a href=https://www.postman.com/>Postman</a>, <a href=https://insomnia.rest/>Insomnia</a>, <a href=https://paw.cloud/>Paw</a> and <a href=https://usebruno.com>Bruno</a></li>
+          <li><a href=https://mholt.github.io/curl-to-go/>curl-to-Go</a>, <a href=https://incarnate.github.io/curl-to-php/>-to-PHP</a>, <a href=https://jhawthorn.github.io/curl-to-ruby/>-to-ruby</a></li>
+          <li><a href=https://ryan.govost.es/http-translator/>http-translator</a> (to Python and JS)</li>
+          <li>curl's <a href=https://everything.curl.dev/libcurl/--libcurl.html>--libcurl</a> (to C)</li>
+          <li><a href=https://github.com/spulec/uncurl>uncurl</a> (to Python)</li>
+          <li><a href=https://github.com/hrbrmstr/curlconverter>hrbrmstr/curlconverter</a> (to R)</li>
+          <li><a href=https://github.com/xuchunyang/curl-to-elisp>curl-to-elisp</a></li>
+          <li><a href=https://mattcg.github.io/har-to-curl/>HAR-to-curl</a></li>
+          <li><a href=https://github.com/ofw/curlify>curlify</a> (Python to curl)</li>
+          <li><a href=https://www.swag.uwaterloo.ca/bash2py/index.html>Bash2Py</a></li>
         </ul>
       </div>
       <div class="col-sm-6 col-md-4">
-        <div class="row">
+        <div class=row>
           <h3>Found a problem?</h3>
           <div>
             Please report bugs
-            <a href="https://github.com/curlconverter/curlconverter/issues/new">on GitHub</a>.
+            <a href=https://github.com/curlconverter/curlconverter/issues/new>on GitHub</a>.
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <script src="/main.js"></script>
-  </body>
-</html>
+  <script src=/main.js></script>
+  
+
+</body></html>
