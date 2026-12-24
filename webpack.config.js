@@ -77,6 +77,7 @@ export default {
   // devtool: 'eval-source-map',
   output: {
     filename: 'main.js',
+    assetModuleFilename: '[name][ext]',
     path: path.resolve(__dirname, 'dist')
   },
   module: {
@@ -142,8 +143,6 @@ export default {
     new MiniCssExtractPlugin(),
     new CopyPlugin({
       patterns: [
-        'node_modules/web-tree-sitter/tree-sitter.wasm',
-        'node_modules/curlconverter/dist/tree-sitter-bash.wasm',
         { from: 'index.html', transform: (c) => c.toString().replace(STARTING_CODE, hljs.highlight(STARTING_CODE, { language: 'python' }).value) },
         { from: 'images', to: 'images' },
         'meta',
@@ -151,7 +150,7 @@ export default {
       ].concat(copyIndexHtml())
     }),
     new webpack.ProvidePlugin({
-      process: "process/browser"
+      process: require.resolve("process/browser")
     })
   ],
   // Don't warn that we have a big JS bundle.
